@@ -19,69 +19,101 @@ export default function Home() {
 
   return (
     <Layout>
-      {/* HERO SECTION */}
-      <section className="relative h-[100vh] min-h-[600px] w-full -mt-24 flex flex-col md:flex-row overflow-hidden bg-background">
-        <div className="w-full md:w-1/2 h-full flex flex-col justify-center px-8 md:px-16 lg:px-24 pt-24 pb-12 relative z-10">
+      {/* HERO SECTION — full-screen with Bentley background */}
+      <section className="relative h-screen min-h-[700px] w-full -mt-24 overflow-hidden">
+        {/* Background image */}
+        <motion.div
+          className="absolute inset-0 z-0"
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <img
+            src="/hero-bg.png"
+            alt="Sterling & Hale"
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
+
+        {/* Layered overlays for depth and readability */}
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/55 via-black/20 to-black/70" />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-black/40 via-transparent to-black/20" />
+
+        {/* Content */}
+        <div className="relative z-10 h-full flex flex-col justify-between px-8 md:px-16 lg:px-24 pt-36 pb-16">
+          {/* Top label */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="max-w-xl"
-          >
-            <div className="flex items-center gap-4 mb-8">
-              <span className="text-xs uppercase tracking-[0.2em] font-medium">EST. 2019</span>
-              <div className="h-[1px] w-12 bg-foreground/20" />
-              <span className="text-accent text-lg">✻</span>
-              <div className="h-[1px] w-12 bg-foreground/20" />
-            </div>
-            
-            <h1 className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-display font-semibold tracking-tight text-foreground leading-[0.9] mb-8">
-              <span className="block">TIMELESS</span>
-              <span className="block italic text-foreground/90 font-light">ELEGANCE</span>
-            </h1>
-            
-            <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-md font-light leading-relaxed">
-              Sterling & Hale — одежда, которая не теряет актуальности
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-foreground text-background hover:bg-foreground/90 rounded-none text-xs tracking-[0.15em] uppercase px-8 h-14" asChild>
-                <Link href="/catalog?gender=men">Shop Men</Link>
-              </Button>
-              <Button size="lg" variant="outline" className="rounded-none border-foreground/20 text-foreground hover:bg-foreground/5 text-xs tracking-[0.15em] uppercase px-8 h-14" asChild>
-                <Link href="/catalog?gender=women">Shop Women</Link>
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-        
-        <div className="w-full md:w-1/2 h-[50vh] md:h-full relative overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.4, delay: 0.2 }}
-            className="absolute inset-0 bg-[#1C1C1E]"
-          >
-            <img 
-              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=80&auto=format&fit=crop&fit=crop&crop=top" 
-              alt="Sterling & Hale collection" 
-              className="w-full h-full object-cover object-top opacity-80 mix-blend-luminosity"
-              style={{ filter: 'contrast(1.1) brightness(0.9)' }}
-              onError={(e) => { e.currentTarget.style.display = 'none'; }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-[#1C1C1E]/20 to-[#1C1C1E]/60" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1E]/80 via-transparent to-transparent" />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="absolute bottom-12 right-12 text-right"
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="flex items-center gap-4"
           >
-            <span className="text-white/60 text-xs uppercase tracking-[0.3em] font-medium block">SS Collection</span>
-            <span className="text-[#C9A96E] text-xs uppercase tracking-[0.2em] font-medium block mt-1">2025</span>
+            <div className="h-[1px] w-10 bg-white/40" />
+            <span className="text-white/70 text-xs uppercase tracking-[0.35em] font-medium">Est. 2019</span>
+            <div className="h-[1px] w-10 bg-white/40" />
+            <span className="text-[#C9A96E] text-sm">✻</span>
+            <div className="h-[1px] w-10 bg-white/40" />
+            <span className="text-white/70 text-xs uppercase tracking-[0.35em] font-medium">SS 2025</span>
           </motion.div>
+
+          {/* Main heading — bottom-left anchor */}
+          <div className="flex flex-col md:flex-row items-end justify-between gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <h1 className="text-6xl md:text-8xl lg:text-[9rem] xl:text-[10rem] font-display font-semibold text-white leading-[0.88] tracking-tight drop-shadow-2xl">
+                <span className="block">TIMELESS</span>
+                <span className="block italic font-light text-white/90">ELEGANCE</span>
+              </h1>
+            </motion.div>
+
+            {/* Right side: tagline + buttons */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col gap-6 pb-2 max-w-xs"
+            >
+              <p className="text-white/75 text-sm md:text-base leading-relaxed font-light">
+                Одежда для тех, кто ценит настоящее качество и вневременной стиль.
+              </p>
+              <div className="flex flex-col gap-3">
+                <Button
+                  size="lg"
+                  className="bg-white text-black hover:bg-white/90 rounded-none text-xs tracking-[0.2em] uppercase px-8 h-12 w-full font-semibold"
+                  asChild
+                >
+                  <Link href="/catalog?gender=men">Shop Men</Link>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-none border-white/40 text-white hover:bg-white/10 hover:border-white text-xs tracking-[0.2em] uppercase px-8 h-12 w-full transition-all duration-300"
+                  asChild
+                >
+                  <Link href="/catalog?gender=women">Shop Women</Link>
+                </Button>
+              </div>
+            </motion.div>
+          </div>
         </div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.8, duration: 0.8 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+        >
+          <span className="text-white/50 text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+            className="w-[1px] h-10 bg-gradient-to-b from-white/50 to-transparent"
+          />
+        </motion.div>
       </section>
 
       {/* SCROLLING TICKER */}
