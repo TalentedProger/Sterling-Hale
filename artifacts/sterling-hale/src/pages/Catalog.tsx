@@ -1,11 +1,21 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { Layout } from "@/components/layout/Layout";
 import { ProductCard } from "@/components/product/ProductCard";
 import { useListProducts, ListProductsGender, Product } from "@workspace/api-client-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { SlidersHorizontal, ChevronDown, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+type SortOption = "default" | "price_asc" | "price_desc" | "new_first" | "sale_first";
+
+const SORT_LABELS: Record<SortOption, string> = {
+  default: "По умолчанию",
+  price_asc: "Цена: дешевле",
+  price_desc: "Цена: дороже",
+  new_first: "Сначала новинки",
+  sale_first: "Сначала со скидкой",
+};
 
 export default function Catalog() {
   const [location, setLocation] = useLocation();
@@ -19,6 +29,19 @@ export default function Catalog() {
   const [genderFilter, setGenderFilter] = useState<ListProductsGender>(initialGender);
   const [categoryFilter, setCategoryFilter] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
+  const [sortBy, setSortBy] = useState<SortOption>("default");
+  const [isSortOpen, setIsSortOpen] = useState(false);
+  const sortRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (sortRef.current && !sortRef.current.contains(e.target as Node)) {
+        setIsSortOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
   
   const { data, isLoading } = useListProducts({ 
     gender: genderFilter !== "all" ? genderFilter : undefined,
@@ -74,8 +97,8 @@ export default function Catalog() {
 
   const categories = ["Верхняя одежда", "Костюмы", "Трикотаж", "Рубашки", "Брюки", "Аксессуары"];
 
-  // Client-side filtering for search
-  const filteredProducts = data?.products.filter((p: Product) => {
+  // Client-side filtering + sorting
+  const filteredProducts = (data?.products.filter((p: Product) => {
     if (!searchQuery) return true;
     const query = searchQuery.toLowerCase();
     return (
@@ -84,7 +107,20 @@ export default function Catalog() {
       p.category.toLowerCase().includes(query) ||
       p.description.toLowerCase().includes(query)
     );
-  }) || [];
+  }) || []).slice().sort((a: Product, b: Product) => {
+    switch (sortBy) {
+      case "price_asc":
+        return parseFloat(a.price) - parseFloat(b.price);
+      case "price_desc":
+        return parseFloat(b.price) - parseFloat(a.price);
+      case "new_first":
+        return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+      case "sale_first":
+        return (b.originalPrice ? 1 : 0) - (a.originalPrice ? 1 : 0);
+      default:
+        return 0;
+    }
+  });
 
   return (
     <Layout>
@@ -219,9 +255,41 @@ export default function Catalog() {
               <p className="text-sm text-muted-foreground">
                 Показано: {filteredProducts.length} товаров
               </p>
-              <button className="flex items-center gap-2 text-sm font-medium">
-                Сортировка <ChevronDown className="w-4 h-4" />
-              </button>
+
+              {/* Sort Dropdown */}
+              <div ref={sortRef} className="relative">
+                <button
+                  onClick={() => setIsSortOpen((v) => !v)}
+                  className="flex items-center gap-2 text-sm font-medium border border-border rounded-lg px-4 py-2 hover:bg-muted/50 transition-colors"
+                >
+                  {SORT_LABELS[sortBy]}
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isSortOpen ? "rotate-180" : ""}`} />
+                </button>
+
+                <AnimatePresence>
+                  {isSortOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute right-0 top-full mt-2 w-52 bg-background border border-border rounded-xl shadow-xl z-50 overflow-hidden"
+                    >
+                      {(Object.keys(SORT_LABELS) as SortOption[]).map((key) => (
+                        <button
+                          key={key}
+                          onClick={() => { setSortBy(key); setIsSortOpen(false); }}
+                          className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-muted/60 ${
+                            sortBy === key ? "font-semibold text-foreground bg-muted/40" : "text-muted-foreground"
+                          }`}
+                        >
+                          {SORT_LABELS[key]}
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
 
             {isLoading ? (
