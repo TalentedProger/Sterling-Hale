@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Product } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
+import { getProductImages } from "@/lib/product-images";
 
 interface ProductCardProps {
   product: Product;
@@ -8,6 +9,8 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
+  const images = getProductImages(product);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -33,16 +36,16 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         
         {/* Image with hover scale */}
         <img 
-          src={product.images[0]} 
+          src={images[0]} 
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           loading="lazy"
         />
         
         {/* Hover overlay with second image if available */}
-        {product.images[1] && (
+        {images[1] && (
           <img 
-            src={product.images[1]} 
+            src={images[1]} 
             alt={`${product.name} alternate`}
             className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100"
             loading="lazy"

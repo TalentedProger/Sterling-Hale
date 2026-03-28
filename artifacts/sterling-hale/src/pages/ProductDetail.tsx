@@ -8,6 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Check, Star, Ruler, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getProductImages } from "@/lib/product-images";
 
 export default function ProductDetail() {
   const params = useParams();
@@ -73,6 +74,8 @@ export default function ProductDetail() {
     );
   }
 
+  const images = getProductImages(product);
+
   return (
     <Layout>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -83,7 +86,7 @@ export default function ProductDetail() {
           <div className="w-full md:w-1/2 flex flex-col-reverse md:flex-row gap-4">
             {/* Thumbnails */}
             <div className="flex md:flex-col gap-4 overflow-x-auto md:w-20 shrink-0 hide-scrollbar pb-2 md:pb-0">
-              {product.images.map((img, idx) => (
+              {images.map((img, idx) => (
                 <button 
                   key={idx} 
                   onClick={() => setMainImageIdx(idx)}
@@ -103,7 +106,7 @@ export default function ProductDetail() {
               transition={{ duration: 0.4 }}
             >
               <img 
-                src={product.images[mainImageIdx]} 
+                src={images[mainImageIdx]} 
                 alt={product.name} 
                 className="w-full h-full object-cover"
               />
