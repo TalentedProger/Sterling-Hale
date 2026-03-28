@@ -62,12 +62,14 @@ export function Navbar() {
     { name: "Новинки", href: "/catalog?featured=true" },
   ];
 
+  const isTransparent = !isScrolled && !isSearchOpen;
+
   return (
     <>
       <motion.header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 border-b ${
           isScrolled || isSearchOpen
-            ? "glass-panel py-3 border-border/50" 
+            ? "glass-panel py-3 border-border/50"
             : "bg-transparent py-5 border-transparent"
         }`}
         initial={{ y: -100 }}
@@ -76,12 +78,12 @@ export function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
-            
+
             {/* Mobile Menu Button */}
             <div className="md:hidden flex items-center">
-              <button 
+              <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="p-2 -ml-2 text-foreground hover:opacity-70 transition-opacity"
+                className={`p-2 -ml-2 transition-opacity hover:opacity-70 ${isTransparent ? "text-white" : "text-foreground"}`}
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -90,36 +92,42 @@ export function Navbar() {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex gap-8 items-center flex-1">
               {navLinks.map((link) => (
-                <Link 
-                  key={link.name} 
+                <Link
+                  key={link.name}
                   href={link.href}
-                  className="text-sm font-medium tracking-wide uppercase text-foreground/80 hover:text-foreground transition-colors relative group"
+                  className={`text-sm font-medium tracking-wide uppercase transition-colors relative group ${
+                    isTransparent
+                      ? "text-white/85 hover:text-white"
+                      : "text-foreground/80 hover:text-foreground"
+                  }`}
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground transition-all duration-300 group-hover:w-full" />
+                  <span className={`absolute -bottom-1 left-0 w-0 h-[1px] transition-all duration-300 group-hover:w-full ${isTransparent ? "bg-white" : "bg-foreground"}`} />
                 </Link>
               ))}
             </nav>
 
             {/* Logo */}
-            <Link 
-              href="/" 
-              className="text-2xl md:text-3xl font-display font-semibold tracking-widest text-foreground hover:opacity-80 transition-opacity text-center flex-1 md:flex-none"
+            <Link
+              href="/"
+              className={`text-2xl md:text-3xl font-display font-semibold tracking-widest transition-all hover:opacity-80 text-center flex-1 md:flex-none ${
+                isTransparent ? "text-white" : "text-foreground"
+              }`}
             >
               STERLING & HALE
             </Link>
 
             {/* Actions */}
             <div className="flex gap-4 md:gap-6 items-center flex-1 justify-end">
-              <button 
+              <button
                 onClick={() => setIsSearchOpen(true)}
-                className="text-foreground hover:opacity-70 transition-opacity hidden sm:block p-2 -mr-2"
+                className={`transition-opacity hover:opacity-70 hidden sm:block p-2 -mr-2 ${isTransparent ? "text-white" : "text-foreground"}`}
               >
                 <Search className="w-5 h-5" />
               </button>
-              <button 
+              <button
                 onClick={openCart}
-                className="relative text-foreground hover:opacity-70 transition-opacity p-2 -mr-2"
+                className={`relative transition-opacity hover:opacity-70 p-2 -mr-2 ${isTransparent ? "text-white" : "text-foreground"}`}
               >
                 <ShoppingBag className="w-5 h-5" />
                 {itemCount > 0 && (
@@ -146,7 +154,7 @@ export function Navbar() {
             <div className="max-w-4xl mx-auto">
               <div className="flex justify-between items-center mb-6">
                 <span className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Поиск</span>
-                <button 
+                <button
                   onClick={() => setIsSearchOpen(false)}
                   className="p-2 -mr-2 text-foreground hover:opacity-70 transition-opacity flex items-center gap-2 text-sm uppercase tracking-wider"
                 >
@@ -172,7 +180,7 @@ export function Navbar() {
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -180,16 +188,16 @@ export function Navbar() {
           >
             <div className="p-5 flex justify-between items-center border-b border-border/50">
               <span className="font-display text-xl tracking-widest">STERLING & HALE</span>
-              <button 
+              <button
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="p-2 -mr-2"
               >
                 <X className="w-6 h-6" />
               </button>
             </div>
-            
+
             <div className="p-8 pb-0">
-              <form 
+              <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (searchQuery.trim()) {
@@ -197,7 +205,7 @@ export function Navbar() {
                     setIsMobileMenuOpen(false);
                     setSearchQuery("");
                   }
-                }} 
+                }}
                 className="relative mb-8"
               >
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -213,8 +221,8 @@ export function Navbar() {
 
             <nav className="flex flex-col p-8 pt-0 gap-8">
               {navLinks.map((link) => (
-                <Link 
-                  key={link.name} 
+                <Link
+                  key={link.name}
                   href={link.href}
                   className="text-2xl font-display uppercase tracking-widest text-foreground/80 hover:text-foreground transition-colors"
                 >

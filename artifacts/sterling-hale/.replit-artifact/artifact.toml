@@ -12,7 +12,7 @@ version = "1.0.0"
 [[services]]
 name = "web"
 paths = [ "/" ]
-localPort = 24297
+localPort = 24298
 
 [services.development]
 run = "pnpm --filter @workspace/sterling-hale run dev"
@@ -27,5 +27,5 @@ from = "/*"
 to = "/index.html"
 
 [services.env]
-PORT = "24297"
+PORT = "24298"
 BASE_PATH = "/"
