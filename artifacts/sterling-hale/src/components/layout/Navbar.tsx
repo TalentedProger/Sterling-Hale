@@ -62,7 +62,8 @@ export function Navbar() {
     { name: "Новинки", href: "/catalog?featured=true" },
   ];
 
-  const isTransparent = !isScrolled && !isSearchOpen;
+  const isHomePage = location === "/";
+  const isTransparent = isHomePage && !isScrolled && !isSearchOpen;
 
   return (
     <>

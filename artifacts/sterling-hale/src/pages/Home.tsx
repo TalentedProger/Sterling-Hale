@@ -3,8 +3,12 @@ import { Layout } from "@/components/layout/Layout";
 import { ProductCard } from "@/components/product/ProductCard";
 import { useListProducts } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
-import { ArrowRight, MoveRight, Star, Truck, Shield, Scissors } from "lucide-react";
+import { ArrowRight, MoveRight, Star, Truck, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import imgMaterials from "@assets/image_1774717852907.png";
+import imgNewArrivals from "@assets/image_1774717961002.png";
+import imgMen from "@assets/image_1774724983866.png";
+import imgWomen from "@assets/image_1774725023681.png";
 
 export default function Home() {
   const { data: featuredData } = useListProducts({ featured: true, limit: 8 });
@@ -51,7 +55,7 @@ export default function Home() {
             <div className="h-[1px] w-10 bg-white/40" />
             <span className="text-[#C9A96E] text-sm">✻</span>
             <div className="h-[1px] w-10 bg-white/40" />
-            <span className="text-white/70 text-xs uppercase tracking-[0.35em] font-medium">SS 2025</span>
+            <span className="text-white/70 text-xs uppercase tracking-[0.35em] font-medium">SS 2026</span>
           </motion.div>
 
           {/* Main heading — centered */}
@@ -63,7 +67,7 @@ export default function Home() {
           >
             <h1 className="text-6xl md:text-8xl lg:text-[9rem] xl:text-[10rem] font-display font-semibold text-white leading-[0.88] tracking-tight drop-shadow-2xl">
               <span className="block">TIMELESS</span>
-              <span className="block italic font-light text-white/90">ELEGANCE</span>
+              <span className="block font-light text-white/90">ELEGANCE</span>
             </h1>
           </motion.div>
 
@@ -159,7 +163,7 @@ export default function Home() {
           {/* Men */}
           <Link href="/catalog?gender=men" className="relative group overflow-hidden block rounded-xl">
             <img
-              src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=80&auto=format&fit=crop"
+              src={imgMen}
               alt="Men"
               className="w-full h-full min-h-[50vh] md:min-h-0 object-cover transition-transform duration-1000 group-hover:scale-105"
             />
@@ -186,7 +190,7 @@ export default function Home() {
           {/* Новинки — center */}
           <Link href="/catalog?featured=true" className="relative group overflow-hidden block rounded-xl">
             <img
-              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80&auto=format&fit=crop"
+              src={imgNewArrivals}
               alt="New Arrivals"
               className="w-full h-full min-h-[50vh] md:min-h-0 object-cover transition-transform duration-1000 group-hover:scale-105"
             />
@@ -194,7 +198,7 @@ export default function Home() {
             {/* Gold accent tag */}
             <div className="absolute top-6 left-6">
               <span className="bg-[#C9A96E] text-[#1C1C1E] text-[10px] uppercase tracking-[0.2em] font-semibold px-3 py-1.5">
-                SS 2025
+                SS 2026
               </span>
             </div>
             <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-10">
@@ -202,7 +206,7 @@ export default function Home() {
                 <p className="text-[#C9A96E] text-xs uppercase tracking-[0.25em] mb-2 font-medium">Новая коллекция</p>
                 <h3 className="text-3xl lg:text-4xl font-display text-white mb-3">НОВИНКИ</h3>
                 <p className="text-white/70 text-sm font-light leading-relaxed mb-5 max-w-[22ch] opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-75">
-                  Первыми откройте для себя свежие поступления сезона весна-лето 2025.
+                  Первыми откройте для себя свежие поступления сезона весна-лето 2026.
                 </p>
                 <span className="inline-flex items-center gap-2 text-[#C9A96E] text-xs uppercase tracking-[0.2em] font-medium opacity-0 group-hover:opacity-100 transition-all duration-500 delay-100">
                   Смотреть новинки <MoveRight className="w-4 h-4" />
@@ -219,7 +223,7 @@ export default function Home() {
           {/* Women */}
           <Link href="/catalog?gender=women" className="relative group overflow-hidden block rounded-xl">
             <img
-              src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800&q=80&auto=format&fit=crop"
+              src={imgWomen}
               alt="Women"
               className="w-full h-full min-h-[50vh] md:min-h-0 object-cover transition-transform duration-1000 group-hover:scale-105"
             />
@@ -262,7 +266,7 @@ export default function Home() {
             </div>
             <h2 className="text-5xl md:text-7xl lg:text-8xl font-display font-semibold leading-[0.9] tracking-tight">
               <span className="block">Наши</span>
-              <span className="block italic font-light text-white/60">ценности</span>
+              <span className="block font-light text-white/60">ценности</span>
             </h2>
           </motion.div>
 
@@ -334,7 +338,7 @@ export default function Home() {
       <section className="py-0 flex flex-col lg:flex-row bg-background border-b border-border/50">
         <div className="w-full lg:w-1/2 min-h-[50vh] lg:min-h-[70vh]">
           <img
-            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&q=80&auto=format&fit=crop"
+            src={imgMaterials}
             alt="Fabric texture"
             className="w-full h-full object-cover"
           />
@@ -445,7 +449,7 @@ export default function Home() {
       {/* EDITORIAL LOOKBOOK SECTION */}
       <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <motion.div className="text-center mb-16" {...fadeIn}>
-          <h2 className="text-4xl md:text-5xl font-display mb-3">Lookbook — SS 2025</h2>
+          <h2 className="text-4xl md:text-5xl font-display mb-3">Lookbook — SS 2026</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-center">
@@ -496,7 +500,7 @@ export default function Home() {
             «Настоящий стиль не требует усилий — он рождается из правильного выбора.»
           </p>
           <p className="text-sm uppercase tracking-[0.2em] font-medium text-muted-foreground">
-            — Sterling & Hale, 2025
+            — Sterling & Hale, 2026
           </p>
         </motion.div>
       </section>
@@ -524,7 +528,7 @@ export default function Home() {
               </div>
               <h2 className="text-5xl md:text-6xl lg:text-7xl font-display text-white mb-8 leading-[0.92]">
                 <span className="block">Будьте</span>
-                <span className="block italic font-light text-white/70">первыми</span>
+                <span className="block font-light text-white/70">первыми</span>
               </h2>
               <p className="text-white/55 text-lg font-light leading-relaxed max-w-md mb-10">
                 Подпишитесь и получайте эксклюзивный ранний доступ к новым коллекциям, приглашения на закрытые продажи и вдохновение от мира old money стиля.

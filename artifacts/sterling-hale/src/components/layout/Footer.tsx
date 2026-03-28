@@ -55,7 +55,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-primary-foreground/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-primary-foreground/40">
-          <p>© 2025 Sterling & Hale. All rights reserved.</p>
+          <p>© 2026 Sterling & Hale. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-primary-foreground transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-primary-foreground transition-colors">Terms of Service</Link>
