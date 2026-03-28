@@ -114,7 +114,8 @@ export default function Catalog() {
         <div className="flex flex-col lg:flex-row gap-12">
           
           {/* Sidebar Filters */}
-          <aside className="w-full lg:w-64 shrink-0 space-y-10">
+          <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+            <div className="space-y-10">
             <div className="flex items-center gap-2 font-semibold uppercase tracking-wider text-sm mb-6 pb-4 border-b">
               <SlidersHorizontal className="w-4 h-4" />
               Фильтры
@@ -209,6 +210,7 @@ export default function Catalog() {
             >
               Сбросить фильтры
             </Button>
+            </div>
           </aside>
 
           {/* Product Grid */}
