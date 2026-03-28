@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Sterling & Hale"
+version = "1.0.0"
+id = "artifacts/sterling-hale"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24297
+
+[services.development]
+run = "pnpm --filter @workspace/sterling-hale run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sterling-hale", "run", "build" ]
+publicDir = "artifacts/sterling-hale/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24297"
+BASE_PATH = "/"

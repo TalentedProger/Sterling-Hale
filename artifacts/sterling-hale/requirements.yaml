@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For premium smooth animations, scroll reveals, and micro-interactions"
+  "zustand": "For elegant global state management of the shopping cart and session ID"
+  "clsx": "For conditional class joining"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/sterling-hale/public/images/texture-grain.png"
+    description: "Subtle film grain texture, very transparent on a neutral background, used for luxury editorial overlay"
+    aspect_ratio: "16:9"
+  - path: "artifacts/sterling-hale/public/images/brand-monogram.png"
+    description: "Elegant luxury fashion brand monogram pattern in dark charcoal on a transparent background, high end"
+    aspect_ratio: "1:1"
+
+notes:
+  - "The frontend relies on the generated hooks from @workspace/api-client-react"
+  - "wouter is used for routing, Link component renders anchor tag directly"
+  - "Session ID is generated locally via crypto.randomUUID() and persisted to localStorage using Zustand"

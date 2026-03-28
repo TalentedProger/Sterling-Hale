@@ -1,0 +1,135 @@
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
+import { ShoppingBag, Search, Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useCartStore } from "@/store/use-cart-store";
+import { useGetCart } from "@workspace/api-client-react";
+
+export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
+  const { openCart, sessionId } = useCartStore();
+
+  const { data: cart } = useGetCart({ sessionId });
+  const itemCount = cart?.itemCount || 0;
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location]);
+
+  const navLinks = [
+    { name: "Мужское", href: "/catalog?gender=men" },
+    { name: "Женское", href: "/catalog?gender=women" },
+    { name: "Новинки", href: "/catalog?featured=true" },
+  ];
+
+  return (
+    <>
+      <motion.header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 border-b ${
+          isScrolled 
+            ? "glass-panel py-3 border-border/50" 
+            : "bg-transparent py-5 border-transparent"
+        }`}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center">
+            
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center">
+              <button 
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="p-2 -ml-2 text-foreground hover:opacity-70 transition-opacity"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex gap-8 items-center flex-1">
+              {navLinks.map((link) => (
+                <Link 
+                  key={link.name} 
+                  href={link.href}
+                  className="text-sm font-medium tracking-wide uppercase text-foreground/80 hover:text-foreground transition-colors relative group"
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground transition-all duration-300 group-hover:w-full" />
+                </Link>
+              ))}
+            </nav>
+
+            {/* Logo */}
+            <Link 
+              href="/" 
+              className="text-2xl md:text-3xl font-display font-semibold tracking-widest text-foreground hover:opacity-80 transition-opacity text-center flex-1 md:flex-none"
+            >
+              STERLING & HALE
+            </Link>
+
+            {/* Actions */}
+            <div className="flex gap-4 md:gap-6 items-center flex-1 justify-end">
+              <button className="text-foreground hover:opacity-70 transition-opacity hidden sm:block">
+                <Search className="w-5 h-5" />
+              </button>
+              <button 
+                onClick={openCart}
+                className="relative text-foreground hover:opacity-70 transition-opacity"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                {itemCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 bg-accent text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                    {itemCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      </motion.header>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xl md:hidden"
+          >
+            <div className="p-5 flex justify-between items-center border-b border-border/50">
+              <span className="font-display text-xl tracking-widest">STERLING & HALE</span>
+              <button 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="p-2 -mr-2"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+            <nav className="flex flex-col p-8 gap-8">
+              {navLinks.map((link) => (
+                <Link 
+                  key={link.name} 
+                  href={link.href}
+                  className="text-2xl font-display uppercase tracking-widest text-foreground/80 hover:text-foreground transition-colors"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
